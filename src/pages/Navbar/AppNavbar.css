@@ -1,0 +1,135 @@
+:root{
+  --blue: #2D3B8E;
+  --red: #D63A43;
+  --text: #111;
+}
+
+/* Navbar wrapper */
+.ca-nav{
+  background: #fff;
+  padding: 10px 0; /* ⬅ smaller height */
+}
+
+/* Layout */
+.ca-nav-container{
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+}
+
+/* Brand */
+.ca-brand{
+  min-width: 180px;
+}
+
+.ca-brand-title{
+  font-size: 28px; /* ⬅ smaller */
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.ca-brand-red{
+  color: var(--red);
+}
+
+/* Center links */
+.ca-links{
+  display: flex;
+  justify-content: center;
+  gap: 40px; /* ⬅ tighter spacing */
+}
+
+.ca-link{
+  position: relative;
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 18px; /* ⬅ smaller */
+  padding-bottom: 4px;
+}
+
+/* Active underline */
+.ca-link.active::after{
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--red);
+  border-radius: 6px;
+}
+
+/* Auth buttons */
+.ca-auth{
+  display: flex;
+  gap: 12px;
+  min-width: 200px;
+  justify-content: flex-end;
+}
+
+/* Buttons */
+.ca-btn{
+  border-radius: 18px;
+  font-weight: 700;
+  font-size: 16px; /* ⬅ smaller */
+  padding: 8px 18px; /* ⬅ smaller */
+  transition: all 0.2s ease;
+}
+
+.ca-btn-outline{
+  background: #fff;
+  color: var(--blue);
+  border: 2px solid var(--blue);
+}
+
+.ca-btn-solid{
+  background: var(--blue);
+  color: #fff;
+  border: 2px solid var(--blue);
+}
+
+/* Hover → RED */
+.ca-btn-outline:hover,
+.ca-btn-solid:hover{
+  background: var(--red);
+  border-color: var(--red);
+  color: #fff;
+}
+
+/* Hamburger */
+.ca-toggler{
+  border: 1px solid #ddd;
+  padding: 6px 8px;
+  border-radius: 8px;
+}
+
+/* Responsive */
+@media (max-width: 992px){
+  .ca-nav-container{
+    grid-template-columns: auto auto;
+    grid-template-areas:
+      "brand toggler"
+      "links links"
+      "auth auth";
+  }
+
+  .ca-links{
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: 12px;
+  }
+
+  .ca-auth{
+    display: none;
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .ca-links.open{ display: flex; }
+  .ca-auth.open{ display: flex; }
+
+  .ca-link{ font-size: 16px; }
+}
